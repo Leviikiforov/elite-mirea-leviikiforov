@@ -30,7 +30,7 @@ BEGIN
     BEGIN
         DELETE FROM projects WHERE name = 'Учебный бэкенд';
         RAISE EXCEPTION 'ОШИБКА ТЕСТА: удаление связанного проекта разрешено';
-    EXCEPTION WHEN restrict_violation THEN
+    EXCEPTION WHEN foreign_key_violation THEN
         RAISE NOTICE 'PASS: ON DELETE RESTRICT';
     END;
 
